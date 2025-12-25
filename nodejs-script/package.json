@@ -1,0 +1,19 @@
+{
+  "name": "beyondchats-article-updater",
+  "version": "1.0.0",
+  "description": "NodeJS script to update articles using Google Search and LLM",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": ["article", "scraper", "llm", "google-search"],
+  "author": "BeyondChats Applicant",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.3.1",
+    "openai": "^4.20.0"
+  }
+}

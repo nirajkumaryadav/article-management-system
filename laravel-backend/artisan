@@ -1,0 +1,58 @@
+<?php
+
+// Scrapes articles from BeyondChats and stores them in the database
+
+
+require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/scraper.php';
+require_once __DIR__ . '/app/Models/Article.php';
+require_once __DIR__ . '/config/database.php';
+
+use App\Models\Article;
+
+Article::setPdo($pdo);
+
+echo "=== BeyondChats Article Seeder ===\n\n";
+
+// Scrape articles
+$scraper = new BeyondChatsScraper();
+echo "Scraping articles from BeyondChats...\n";
+$articles = $scraper->scrapeArticles();
+
+if (empty($articles)) {
+    echo "No articles found. Exiting.\n";
+    exit(1);
+}
+
+echo "\nImporting articles into database...\n";
+
+$imported = 0;
+foreach ($articles as $article) {
+    try {
+        // Scrape full content if URL is available
+        if (!empty($article['url'])) {
+            echo "  Fetching content for: {$article['title']}...\n";
+            $content = $scraper->scrapeArticleContent($article['url']);
+            $article['content'] = $content;
+        }
+        
+        $id = Article::create([
+            'title' => $article['title'],
+            'url' => $article['url'] ?? null,
+            'excerpt' => $article['excerpt'] ?? null,
+            'content' => $article['content'] ?? null,
+            'is_updated' => 0
+        ]);
+        
+        echo "  ✓ Imported: {$article['title']} (ID: {$id})\n";
+        $imported++;
+    } catch (\Exception $e) {
+        echo "  ✗ Failed to import: {$article['title']}\n";
+        echo "    Error: " . $e->getMessage() . "\n";
+    }
+}
+
+echo "\n=== Summary ===\n";
+echo "Successfully imported: {$imported} / " . count($articles) . " articles\n";
+echo "\nYou can now start the API server with:\n";
+echo "  php -S localhost:8000 -t public\n";
