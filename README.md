@@ -474,14 +474,3 @@ DELETE /articles/{id}
 - [ ] Tag management
 - [ ] User accounts & permissions
 
-### Infrastructure
-
-- [ ] Docker containerization
-- [ ] CI/CD pipeline (GitHub Actions)
-- [ ] Monitoring (Sentry, LogRocket)
-- [ ] CDN for static assets
-- [ ] Automated backups
-
----
-
----
